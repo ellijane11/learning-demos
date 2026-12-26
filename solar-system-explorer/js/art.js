@@ -246,5 +246,5 @@
 
   const logo = () => `<svg width="34" height="34" viewBox="-24 -24 48 48" aria-hidden="true">${ball('saturn', 0, 0, 10)}</svg>`;
 
-  window.ART = { planet, ball, mini, sun, hero, lineup, orbits, scales, cutaways, rocket, badge, starfield, logo };
+  window.ART = { bg: () => starfield(), planet, ball, mini, sun, hero, lineup, orbits, scales, cutaways, rocket, badge, starfield, logo };
 })();
