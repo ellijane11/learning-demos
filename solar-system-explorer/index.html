@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar System Explorer</title>
+<meta name="claude:search" content="An interactive science lesson about the solar system for ages 10 to 13. Students predict whether they could jump over a car on the Moon, work through four short lessons with quick checks, explore a moving orbit map, a sideways planet tour with real NASA photos or spinning drawings with orbiting moons, planet fact pages, a weight and age calculator, a planet compare tool and a matching mission, then take an eight-question quiz to earn a badge. Dark starry space look with hand-drawn planets, plus a teacher page with a lesson plan, printable worksheet and projector mode.">
+<meta name="description" content="Explore the eight planets, find out what you would weigh on Mars and earn your Solar System Explorer badge. A free 40-minute science lesson for ages 10 to 13.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#app">Skip to the lesson</a>
+<header class="top">
+  <div class="topbar">
+    <a class="brand" href="#start"><span id="brand-logo"></span>Solar System Explorer</a>
+    <nav class="steps scroll" id="steps" aria-label="Lesson steps"></nav>
+    <div class="tools-top">
+      <button id="mute" aria-pressed="false">Mute</button>
+      <a class="btn ghost" href="#teacher">Teachers</a>
+    </div>
+  </div>
+</header>
+
+<main id="app" tabindex="-1">
+  <section class="band"><div class="wrap"><h1>Solar System Explorer</h1><p>Loading the lesson…</p>
+  <noscript><p>This lesson needs JavaScript turned on.</p></noscript></div></section>
+</main>
+
+<footer class="foot">
+  <p>No login. No student data collected. Original artwork, plus real planet photos from NASA. Planet figures are rounded, from NASA's Planetary Fact Sheet.</p>
+</footer>
+<button id="projx" class="main" hidden>Exit projector mode</button>
+
+<script src="js/content.js"></script>
+<script src="js/art.js"></script>
+<script src="js/explore.js"></script>
+<script src="js/kit.js"></script>
+</body>
+</html>
