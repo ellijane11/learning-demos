@@ -204,7 +204,7 @@
         ${P.map((p, i) => `<span class="tdot${i % 2 ? ' up' : ''}" style="left:${TRIP[i].toFixed(1)}%;--c:${p.c1}"><i></i><em>${p.name}</em></span>`).join('')}
         <span class="ship" id="ship">${A.rocket()}</span>
       </div>
-      <div class="tnav"><button id="t-prev">Previous</button><span id="t-pos" aria-live="polite"></span><button class="main" id="t-next">Next planet</button></div>
+      <div class="tourbar"><button id="t-prev">Previous</button><span id="t-pos" aria-live="polite"></span><button class="main" id="t-next">Next planet</button></div>
       <p class="cap">The rocket shows how far from the Sun you are. The line is squeezed so the inner planets fit: the real gaps out past Jupiter are much bigger.</p>`;
     const track = $('#track', box), tour = $('#tour', box), ship = $('#ship', box);
     const at = () => Math.round(track.scrollLeft / track.clientWidth);
