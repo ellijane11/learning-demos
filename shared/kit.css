@@ -54,7 +54,7 @@ button:disabled:hover{border-color:var(--line)}
 .steps a.on{background:var(--acc);color:var(--acc-ink);font-weight:700}
 @media(min-width:1180px){.steps{order:0;flex:0 1 auto;padding:0}}
 @media(max-width:600px){.top{position:static}html{scroll-padding-top:16px}}
-.safety{background:var(--safebg,#fff3c4);color:var(--safeink,#4a3500);font-weight:600;text-align:center;padding:8px max(16px,4vw);font-size:.95rem;border-bottom:1px solid var(--line)}
+.safety{max-width:none;margin:0;background:var(--safebg,#fff3c4);color:var(--safeink,#4a3500);font-weight:600;text-align:center;padding:8px max(16px,4vw);font-size:.95rem;border-bottom:1px solid var(--line)}
 
 /* start */
 .hero-grid{display:grid;gap:clamp(20px,4vw,48px);align-items:center}
