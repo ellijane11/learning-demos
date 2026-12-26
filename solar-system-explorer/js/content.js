@@ -6,6 +6,8 @@ window.SITE = {
   subject: 'Science',
   ages: '10–13',
   minutes: 40,
+  exploreJourney: 'Explore every planet',
+  winLine: 'You really know your way around the solar system.',
 
   opening: {
     q: 'Could you jump over a car on the Moon?',
