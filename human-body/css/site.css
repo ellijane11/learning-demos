@@ -1,0 +1,84 @@
+/* Inside the Human Body: soft lavender with raspberry and teal, plus the parts only this site has */
+:root{color-scheme:light;--bg:#f6f3ff;--bg2:#ebe5fc;--pan:#ffffff;--pan2:#f4f0ff;--line:#d8cff3;--ink:#1f1a33;--mut:#5a5370;
+  --acc:#e5486a;--acc-ink:#ffffff;--acc2:#b02a4b;--sel:#1f8f86;--sel-ink:#ffffff;--ok:#1d8a4e;--bad:#c62f45;
+  --okbg:#e2f5ea;--badbg:#fde6e8;--pickbg:#e6f6f4;--top:#f6f3fff2;--reveal:#fff1f4;--shadow:#3a2a7026;
+  --hfont:"Fredoka",Lexend,system-ui,sans-serif}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17132a;--bg2:#211b3a;--pan:#231d3d;--pan2:#2b244a;--line:#463c6e;--ink:#f3f0ff;--mut:#c4bce0;
+  --acc:#ff6f8f;--acc-ink:#2a0410;--acc2:#ffa3b8;--sel:#4fd1c5;--sel-ink:#032724;--ok:#5fd796;--bad:#ff7d8f;--okbg:#173a28;--badbg:#45202a;--pickbg:#1b3a3a;--top:#17132af2;--reveal:#3a1f2b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17132a;--bg2:#211b3a;--pan:#231d3d;--pan2:#2b244a;--line:#463c6e;--ink:#f3f0ff;--mut:#c4bce0;
+  --acc:#ff6f8f;--acc-ink:#2a0410;--acc2:#ffa3b8;--sel:#4fd1c5;--sel-ink:#032724;--ok:#5fd796;--bad:#ff7d8f;--okbg:#173a28;--badbg:#45202a;--pickbg:#1b3a3a;--top:#17132af2;--reveal:#3a1f2b}}
+.hero-art{background:#efeaff}
+
+/* animations: the heart beats, lungs breathe, Nia waves */
+.beat{animation:beat var(--dur,.85s) ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+.beat.fast{--dur:.4s}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.14)}30%{transform:scale(.97)}45%{transform:scale(1.06)}}
+.breathe{animation:breathe var(--bdur,3.3s) ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes breathe{50%{transform:scale(1.1)}}
+.nia .wave{animation:wave 1.4s ease-in-out infinite;transform-origin:34px -14px}
+@keyframes wave{50%{transform:rotate(-18deg)}}
+.puff{animation:puff 1s ease-out infinite}
+@keyframes puff{from{opacity:.9;transform:translateX(0)}to{opacity:0;transform:translateX(20px)}}
+.bubbles circle{animation:rise 2s ease-in infinite}
+.bubbles circle:nth-child(2){animation-delay:.6s}.bubbles circle:nth-child(3){animation-delay:1.1s}
+
+/* body map */
+.bodymap{display:block;width:100%;height:auto;max-height:78vh}
+.sysfig{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+.sysfig .bodymap{max-height:420px}
+.legend{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:.9rem}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
+.sysbtns button{display:inline-flex;align-items:center;gap:8px}
+.sysbtns i{width:14px;height:14px;border-radius:50%;background:var(--c,var(--mut));display:inline-block}
+.sysbtns [aria-pressed=true]{background:var(--pickbg);border-color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
+.mapgrid{display:grid;gap:16px;align-items:start;margin-top:12px}
+@media(min-width:820px){.mapgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.mapbody{background:var(--pan);border:1px solid var(--line);border-radius:20px;padding:10px;max-width:440px;width:100%;margin:0 auto}
+.org{cursor:pointer;outline:none;transition:filter .15s}
+.org:hover,.org:focus-visible{filter:drop-shadow(0 0 4px #1f8f86) drop-shadow(0 0 2px #1f8f86)}
+.org.pick{filter:drop-shadow(0 0 5px #e5486a) drop-shadow(0 0 2px #e5486a)}
+.orgcard{position:sticky;top:120px}
+.orghead{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.orgpic{width:120px;height:120px;flex:none;background:var(--pan2);border-radius:16px;padding:6px}
+.orghead h3{margin:0 0 4px;font-size:1.5rem}
+.sayit{margin:0;font-size:1.05rem}.sayit b{color:var(--acc2);letter-spacing:.03em}
+.fact{background:var(--reveal);border-radius:12px;padding:8px 12px}
+.syslist{padding-left:1.1em;font-size:.92rem}
+.niasvg{display:block;margin:0 auto 6px}
+
+/* food journey */
+.stops{list-style:none;padding:0;margin:10px 0 14px;display:flex;flex-wrap:wrap;gap:6px}
+.stops li{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 6px;border-radius:99px;background:var(--pan);border:1px solid var(--line);font-size:.9rem}
+.stops span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--bg2);font-weight:700}
+.stops .now{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}.stops .now span{background:var(--acc);color:var(--acc-ink)}
+.stops .done span{background:var(--ok);color:#fff}
+.jgrid{display:grid;gap:16px;align-items:start}
+@media(min-width:900px){.jgrid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.scene{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 6px 18px var(--shadow)}
+.okline{font-weight:700;color:var(--ok)}
+.bubble{display:flex;gap:12px;align-items:flex-start}
+.bubble .niasvg{flex:none;margin:0}
+.jq{margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}
+.jq h3{margin:0 0 6px}
+.jend{text-align:center;max-width:640px;margin:0 auto}
+.jsum{text-align:left;display:inline-block}
+
+/* heart rate */
+.heartgrid{display:grid;gap:16px;align-items:start;margin-top:12px}
+@media(min-width:880px){.heartgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.hbox{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+.hbox .nums,.hbox>p{grid-column:1/-1}
+.bigheart,.biglungs{width:100%;height:auto;max-height:200px}
+.nums{display:flex;gap:20px;flex-wrap:wrap}.nums p{margin:0}
+.brow.on .nm{font-weight:700}.brow.on .bar i{background:var(--acc)}
+.pform{align-items:center}.pform input{width:6em;font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--pan);color:var(--ink)}
+
+/* organ puzzle */
+.ghostorg *{fill:#ffffff99!important;stroke:#7d6fb0!important;stroke-dasharray:5 4;stroke-width:2!important}
+.slot{cursor:pointer;outline:none}
+.slot:hover *,.slot:focus-visible *{fill:#e6f6f4!important;stroke:#1f8f86!important}
+.placed{animation:pop .4s both;transform-box:fill-box;transform-origin:center}
+.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.tray button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:14px;font-size:.85rem}
+.tray svg{width:64px;height:64px}
+.tray [aria-pressed=true]{border-color:var(--sel);background:var(--pickbg);box-shadow:inset 0 0 0 2px var(--sel)}
