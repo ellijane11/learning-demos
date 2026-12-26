@@ -1,14 +1,18 @@
 /* Shared lesson engine for the demo learning sites.
    Flow: opening question → prediction → lessons with quick checks → explore → final quiz → results → teacher page.
    Reads window.SITE (content), window.ART (pictures) and window.EXPLORE (the main interactive).
+   Optional SITE settings: voice:false (sound effects only), exploreLabel, journey, safety, winLine, predict.art.
+   Lesson checks and quiz questions may name a picture with fig: 'artName' (a function in ART).
    Nothing is saved or sent: progress lives in this page only. */
 (() => {
   const S = window.SITE, A = window.ART, X = window.EXPLORE;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const app = $('#app');
   const L = S.lessons.length, N = S.quiz.length;
+  const EXL = S.exploreLabel || 'Explore';
   const steps = [['start', 'Start'], ['predict', 'Predict'], ...S.lessons.map((l, i) => ['lesson-' + (i + 1), 'Lesson ' + (i + 1)]),
-    ['explore', 'Explore'], ['quiz', 'Quiz'], ['results', 'Results']];
+    ['explore', EXL], ['quiz', 'Quiz'], ['results', 'Results']];
+  const fig = f => f && A[f] ? `<figure class="qfig">${A[f]()}</figure>` : '';
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const today = () => new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -16,8 +20,28 @@
   const hot = window.claude && window.claude.hot;
   if (hot && hot.snapshot) hot.snapshot(() => st);
 
+  /* ---------- sound effects: short tones made in the browser, silenced by Mute ---------- */
+  let AC = null;
+  const TONES = { ok: [[660, .09], [880, .14]], bad: [[220, .18]], click: [[520, .04]], step: [[400, .05]], bump: [[140, .12]],
+    win: [[523, .1], [659, .1], [784, .1], [1047, .22]], pop: [[900, .05]], buzz: [[180, .3]] };
+  function sfx(name) {
+    if (st.muted || !TONES[name]) return;
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      let t = AC.currentTime;
+      TONES[name].forEach(([f, d]) => {
+        const o = AC.createOscillator(), g = AC.createGain();
+        o.type = name === 'buzz' ? 'sawtooth' : 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+        o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .02);
+        t += d * .9;
+      });
+    } catch (e) { /* no sound on this device */ }
+  }
+
   /* ---------- voice: only ever starts when someone presses Play ---------- */
-  const VO = { ok: 'speechSynthesis' in window, bar: null };
+  const VOICE = S.voice !== false;
+  const VO = { ok: VOICE && 'speechSynthesis' in window, bar: null };
   const pickVoice = () => {
     const v = speechSynthesis.getVoices();
     return v.find(x => /en[-_]IN/i.test(x.lang)) || v.find(x => /en[-_]GB/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang));
@@ -57,6 +81,7 @@
   }
   // fill every empty .voice placeholder with its buttons
   function fillVoice() {
+    if (!VOICE) return;
     $$('.voice:empty', app).forEach(b => {
       b.innerHTML = VO.ok
         ? '<button data-v="play">Play voice</button><button data-v="pause" disabled>Pause</button><span class="vs" aria-live="polite"></span>'
@@ -64,12 +89,12 @@
     });
   }
   new MutationObserver(fillVoice).observe(app, { childList: true, subtree: true });
-  const vbar = id => `<div class="voice" data-t="${id}"></div>`;
+  const vbar = id => VOICE ? `<div class="voice" data-t="${id}"></div>` : '';
   function setMute() {
     const b = $('#mute');
-    b.textContent = st.muted ? 'Unmute' : 'Mute';
+    b.textContent = VOICE ? (st.muted ? 'Unmute' : 'Mute') : (st.muted ? 'Sound on' : 'Sound off');
     b.setAttribute('aria-pressed', st.muted);
-    b.title = st.muted ? 'The voice is off' : 'Turn the voice off';
+    b.title = st.muted ? 'Sound is off' : 'Turn sound off';
   }
 
   /* ---------- routing ---------- */
@@ -118,7 +143,7 @@
     </div></section>
     <section class="band strip"><div class="wrap">
       <h2>Your journey</h2>
-      <ol class="journey">${['Make a prediction', `${L} short lessons with quick checks`, 'Explore every planet', `${N}-question quiz`, 'Earn your badge']
+      <ol class="journey">${(S.journey || ['Make a prediction', `${L} short lessons with quick checks`, S.exploreJourney || 'Explore and experiment', `${N}-question quiz`, 'Earn your badge'])
         .map(t => `<li>${t}</li>`).join('')}</ol>
     </div></section>`;
   }
@@ -135,7 +160,7 @@
           `<button class="opt${st.pred === i ? ' picked' : ''}" data-pred="${i}" aria-pressed="${st.pred === i}">${o}</button>`).join('')}</div>
         <p class="fb" id="pfb" aria-live="polite">${st.pred !== null ? `You chose “${p.options[st.pred]}”. Let's find out!` : ''}</p>
       </div>
-      <figure class="art">${A.hero()}</figure>
+      <figure class="art">${A[p.art || 'hero']()}</figure>
     </div><div class="wrap">${navRow('start', 'lesson-1', 'Start lesson 1', st.pred === null)}</div></section>`;
   }
 
@@ -162,7 +187,7 @@
     <div class="wrap">
       <div class="check" data-k="${i}">
         <h3>Quick check</h3>
-        <p class="q">${c.q}</p>
+        <p class="q">${c.q}</p>${fig(c.fig)}
         <div class="opts">${c.options.map((o, j) => `<button class="opt" data-i="${j}">${o}</button>`).join('')}</div>
         <p class="fb" aria-live="polite"></p>
       </div>
@@ -184,8 +209,8 @@
     const s = st.checks[k] || (st.checks[k] = { tries: 0, done: false, wrong: [], got: false });
     if (s.done || s.wrong.includes(i)) return;
     s.tries++;
-    if (i === c.answer) { s.done = true; s.got = true; }
-    else { s.wrong.push(i); if (s.tries >= 2) s.done = true; }
+    if (i === c.answer) { s.done = true; s.got = true; sfx('ok'); }
+    else { s.wrong.push(i); if (s.tries >= 2) s.done = true; sfx('bad'); }
     paintCheck(box, c, s);
     if (s.done) { const n = $('#next'); if (n) n.disabled = false; reveal(k); }
   }
@@ -216,6 +241,7 @@
       <p class="tag">Final quiz: question ${st.qi + 1} of ${N}</p>
       <div class="qdots" aria-hidden="true">${S.quiz.map((_, i) => `<i class="${st.qa[i] ? (st.qa[i].ok ? 'ok' : 'no') : i === st.qi ? 'now' : ''}"></i>`).join('')}</div>
       <h2 tabindex="-1">${q.q}</h2>
+      ${fig(q.fig)}
       <div id="qbody"></div>
       <p class="fb" id="qfb" aria-live="polite"></p>
       <div class="navrow"><button class="ghost" data-act="qrestart">Start the quiz again</button>
@@ -261,8 +287,8 @@
     const ls = Object.keys(per).map(Number).sort((a, b) => a - b);
     const worst = ls.slice().sort((a, b) => per[b] - per[a] || a - b)[0];
     let top;
-    if (score >= 7) top = `<div class="badge">${A.badge(S.badge, 'Earned ' + date)}</div>
-      <div><h2 tabindex="-1">You earned the ${S.badge} badge!</h2><p class="lead">${score === N ? 'A perfect score. ' : ''}You really know your way around the solar system.</p>
+    if (score >= 7) top = `<div class="badge">${(A.badge || badge)(S.badge, 'Earned ' + date)}</div>
+      <div><h2 tabindex="-1">You earned the ${S.badge} badge!</h2><p class="lead">${score === N ? 'A perfect score. ' : ''}${S.winLine || 'Brilliant work.'}</p>
       ${missed.length ? `<p>Have a look at the question you missed below, then explore some more.</p>` : ''}
       <div class="row"><button data-go="explore">Explore some more</button><button class="ghost" data-act="toquiz">Take the quiz again</button></div></div>`;
     else if (score >= 5) top = `<div><h2 tabindex="-1">Nearly there!</h2>
@@ -284,6 +310,19 @@
           ${st.pred !== null ? `<p class="cap">You predicted “${p.options[st.pred]}”.</p>` : ''}</div>
       </div>
     </div></section>`;
+  }
+
+  // standard badge: a medal in the site's colours, with the site's icon in the middle (ART.icon, drawn in a 100-unit box)
+  function badge(name, date) {
+    const cs = getComputedStyle(document.documentElement), c = v => cs.getPropertyValue(v).trim();
+    return `<svg viewBox="0 0 240 300" role="img" aria-label="${name} badge">
+      <defs><path id="barc" d="M37 120A83 83 0 0 1 203 120"/></defs>
+      <path d="M78 190L58 292L92 274L110 296L120 200Z" fill="${c('--sel')}"/><path d="M162 190L182 292L148 274L130 296L120 200Z" fill="${c('--sel')}" opacity=".8"/>
+      <circle cx="120" cy="120" r="94" fill="${c('--acc')}"/><circle cx="120" cy="120" r="88" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+      <circle cx="120" cy="120" r="72" fill="${c('--pan')}"/>
+      <g transform="translate(120 122) scale(.9)">${A.icon ? A.icon() : ''}</g>
+      <text font-size="15" font-weight="700" fill="${c('--acc-ink')}" font-family="Lexend,system-ui,sans-serif"><textPath href="#barc" startOffset="50%" text-anchor="middle">${name}</textPath></text>
+      <text x="120" y="208" text-anchor="middle" font-size="13" font-weight="600" fill="${c('--acc-ink')}" font-family="Lexend,system-ui,sans-serif">${date}</text></svg>`;
   }
 
   /* ---------- teacher page ---------- */
@@ -362,12 +401,12 @@
     }
     if (t.closest('.check') && t.classList.contains('opt')) { answerCheck(t); return; }
     const q = S.quiz[st.qi];
-    if (t.dataset.q) { const i = +t.dataset.q; st.qa[st.qi] = { pick: i, ok: i === q.answer }; paintQ(); return; }
-    if (t.dataset.ord) { st.qord.push(t.dataset.ord); paintQ(); return; }
+    if (t.dataset.q) { const i = +t.dataset.q; st.qa[st.qi] = { pick: i, ok: i === q.answer }; sfx(i === q.answer ? 'ok' : 'bad'); paintQ(); return; }
+    if (t.dataset.ord) { st.qord.push(t.dataset.ord); sfx('click'); paintQ(); return; }
     const act = t.dataset.act;
     if (act === 'qundo') { st.qord.pop(); paintQ(); }
     if (act === 'qclear') { st.qord = []; paintQ(); }
-    if (act === 'qcheck') { st.qa[st.qi] = { seq: st.qord.slice(), ok: st.qord.join() === q.items.join() }; paintQ(); }
+    if (act === 'qcheck') { const ok = st.qord.join() === q.items.join(); st.qa[st.qi] = { seq: st.qord.slice(), ok }; sfx(ok ? 'ok' : 'bad'); paintQ(); }
     if (act === 'qnext') { if (st.qi < N - 1) { st.qi++; st.qord = []; st.qshuf = null; quiz(); window.scrollTo(0, 0); } else finishQuiz(); }
     if (act === 'qrestart') { resetQuiz(); quiz(); }
     if (act === 'toquiz') { resetQuiz(); go('quiz'); }
@@ -390,8 +429,10 @@
   addEventListener('hashchange', route);
 
   /* ---------- start ---------- */
-  document.body.style.backgroundImage = A.starfield();
-  $('#brand-logo').innerHTML = A.logo();
+  if (A.bg) document.body.style.backgroundImage = A.bg();
+  if (A.logo) $('#brand-logo').innerHTML = A.logo();
+  if (S.safety) $('.top').insertAdjacentHTML('afterend', `<p class="safety" role="note">${S.safety}</p>`);
+  window.KIT = { sfx, go, state: () => st };
   function boot(d) {
     if (d && typeof d === 'object' && d.checks) Object.assign(st, d);
     setMute(); setProj(); route();
