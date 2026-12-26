@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometry Studio</title>
+<meta name="claude:search" content="An interactive maths lesson about triangles, area and Pythagoras for ages 11 to 14. It asks whether a triangle can have two right angles, then four short lessons on angles in a triangle, area of rectangles and triangles, perimeter versus area, and Pythagoras theorem. A studio has a draggable triangle with live angles whose corners tear off to form a straight line, an area builder, a Pythagoras visual with tiled squares, and missions to fence the largest garden, build a roof, brace a bridge and fly a kite. Graph-paper look in ink blue and orange, captions only, plus a quiz, badge and teacher page.">
+<meta name="description" content="Drag triangles, build areas and use Pythagoras to design a garden and a roof. A free 40-minute maths lesson for ages 11 to 14.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#app">Skip to the lesson</a>
+<header class="top">
+  <div class="topbar">
+    <a class="brand" href="#start"><span id="brand-logo"></span>Geometry Studio</a>
+    <nav class="steps scroll" id="steps" aria-label="Lesson steps"></nav>
+    <div class="tools-top">
+      <button id="mute" aria-pressed="false">Sound off</button>
+      <a class="btn ghost" href="#teacher">Teachers</a>
+    </div>
+  </div>
+</header>
+
+<main id="app" tabindex="-1">
+  <section class="band"><div class="wrap"><h1>Geometry Studio</h1><p>Loading the lesson…</p>
+  <noscript><p>This lesson needs JavaScript turned on.</p></noscript></div></section>
+</main>
+
+<footer class="foot">
+  <p>No login. No student data collected. Original artwork. <a href="../">All ten lessons</a></p>
+</footer>
+<button id="projx" class="main" hidden>Exit projector mode</button>
+
+<script src="js/content.js"></script>
+<script src="js/art.js"></script>
+<script src="js/explore.js"></script>
+<script src="../shared/kit.js"></script>
+</body>
+</html>
