@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit Lab</title>
+<meta name="claude:search" content="An interactive science lesson about electric circuits for ages 11 to 14. It starts with why home lights stay on when one bulb fails, then four short lessons on complete circuits, conductors and insulators, series and parallel circuits. A drag-and-drop workbench with cells, bulbs, switches, wires, resistors and a buzzer shows current as moving dots, switches between picture and diagram views, and warns about short circuits. Six missions end with wiring a house, plus a conductor tester and fault finder, an eight-question quiz, badge and teacher page. Blueprint blue and electric yellow, sound effects only.">
+<meta name="description" content="Build circuits on a virtual workbench, test conductors and wire a house. A free 40-minute science lesson for ages 11 to 14.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#app">Skip to the lesson</a>
+<header class="top">
+  <div class="topbar">
+    <a class="brand" href="#start"><span id="brand-logo"></span>Circuit Lab</a>
+    <nav class="steps scroll" id="steps" aria-label="Lesson steps"></nav>
+    <div class="tools-top">
+      <button id="mute" aria-pressed="false">Sound off</button>
+      <a class="btn ghost" href="#teacher">Teachers</a>
+    </div>
+  </div>
+</header>
+
+<main id="app" tabindex="-1">
+  <section class="band"><div class="wrap"><h1>Circuit Lab</h1><p>Loading the lesson…</p>
+  <noscript><p>This lesson needs JavaScript turned on.</p></noscript></div></section>
+</main>
+
+<footer class="foot">
+  <p>No login. No student data collected. Original artwork. <a href="../">All ten lessons</a></p>
+</footer>
+<button id="projx" class="main" hidden>Exit projector mode</button>
+
+<script src="js/content.js"></script>
+<script src="js/art.js"></script>
+<script src="js/explore.js"></script>
+<script src="../shared/kit.js"></script>
+</body>
+</html>
