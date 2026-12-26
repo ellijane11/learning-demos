@@ -1,0 +1,70 @@
+/* Circuit Lab: blueprint blue with electric yellow, plus the parts only this site has */
+:root{color-scheme:light;--bg:#eef3f9;--bg2:#dde7f3;--pan:#ffffff;--pan2:#f3f7fc;--line:#c9d6e6;--ink:#16202e;--mut:#4f5d70;
+  --acc:#ffc21f;--acc-ink:#1a2230;--acc2:#a86b00;--sel:#2f6fde;--sel-ink:#ffffff;--ok:#1d8a4e;--bad:#c62f45;
+  --okbg:#e2f5ea;--badbg:#fde6e8;--pickbg:#e6efff;--top:#eef3f9f2;--reveal:#fff6d8;--shadow:#1a2a4a26;
+  --safebg:#fff2c7;--safeink:#5a3d00;--hfont:"Space Grotesk",Lexend,system-ui,sans-serif}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111a28;--bg2:#18243a;--pan:#1b2840;--pan2:#22314d;--line:#33476a;--ink:#eef4ff;--mut:#b4c2da;
+  --acc:#ffc94a;--acc-ink:#1a1400;--acc2:#ffd978;--sel:#7aa7ff;--sel-ink:#0a1630;--ok:#5fd796;--bad:#ff7d8f;--okbg:#173a28;--badbg:#45202a;--pickbg:#1f3258;--top:#111a28f2;--reveal:#3a3216;--safebg:#3a3216;--safeink:#ffe7a6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111a28;--bg2:#18243a;--pan:#1b2840;--pan2:#22314d;--line:#33476a;--ink:#eef4ff;--mut:#b4c2da;
+  --acc:#ffc94a;--acc-ink:#1a1400;--acc2:#ffd978;--sel:#7aa7ff;--sel-ink:#0a1630;--ok:#5fd796;--bad:#ff7d8f;--okbg:#173a28;--badbg:#45202a;--pickbg:#1f3258;--top:#111a28f2;--reveal:#3a3216;--safebg:#3a3216;--safeink:#ffe7a6}}
+.hero-art{background:#22324a}
+
+/* circuit boards */
+.board{display:block;width:100%;height:auto;border-radius:14px;touch-action:manipulation}
+.flow{stroke:#ffe25a;stroke-width:5.5;stroke-linecap:round;stroke-dasharray:0 16;animation:flow 1s linear infinite;filter:drop-shadow(0 0 2px #fff6)}
+.board.sym .flow{stroke:#2f6fde;filter:none}
+.board.short .flow{stroke:#ff3b3b}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.buzzing{animation:buzz .25s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes buzz{from{opacity:.35;transform:scale(.9)}to{opacity:1;transform:scale(1.08)}}
+.edge{fill:transparent;cursor:pointer;outline:none}
+.edge:hover,.edge.over{fill:#2f6fde2e;stroke:#2f6fde;stroke-width:2;stroke-dasharray:5 4}
+.edge:focus-visible{fill:#2f6fde24;stroke:#2f6fde;stroke-width:3}
+.board.sym .edge:hover{fill:#2f6fde1a}
+.figpair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.figpair.one{grid-template-columns:1fr;max-width:360px;margin:0 auto 8px}
+.cappair{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;font-size:.9rem;color:var(--mut);margin:6px 0 12px}
+.house{display:block;width:100%;height:auto}
+
+/* workbench */
+.benchgrid{display:grid;gap:16px;align-items:start}
+@media(min-width:980px){.benchgrid{grid-template-columns:minmax(0,1fr) 320px}}
+.benchbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.benchbar .row{margin:0}
+.palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
+.palette button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;min-height:70px;border-radius:12px;font-size:.8rem;touch-action:none;user-select:none;-webkit-user-select:none}
+.palette svg{width:60px;height:34px;pointer-events:none}
+.palette [aria-pressed=true]{background:var(--pickbg);border-color:var(--sel);box-shadow:inset 0 0 0 2px var(--sel)}
+.boardwrap{margin:8px 0;border-radius:16px;box-shadow:0 6px 18px var(--shadow)}
+.boardwrap.small{max-width:420px;margin:8px auto}
+.dragghost{position:fixed;left:0;top:0;z-index:50;width:72px;height:44px;padding:4px;border-radius:10px;background:var(--pan);border:2px solid var(--sel);box-shadow:0 8px 20px var(--shadow);pointer-events:none}
+.dragghost svg{width:100%;height:100%}
+body.dragging{cursor:grabbing;user-select:none}
+.warn{background:#ffe1e1;color:#7a0c14;border:2px solid #e2414f;border-radius:14px;padding:12px 16px;margin:10px 0;animation:shake .4s}
+.status{font-size:1.05rem;min-height:1.6em}
+.missions h3{margin-top:0}
+.mlist{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:5px}
+.mlist button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;border-radius:12px}
+.mlist .mn{display:inline-grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;background:var(--bg2);font-weight:700}
+.mlist .done .mn{background:var(--ok);color:#fff}
+.mlist [aria-pressed=true]{border-color:var(--sel);background:var(--pickbg)}
+.mnow{border-top:2px dashed var(--line);padding-top:10px}
+.mnow h4{margin:0 0 6px;font-size:1.1rem}
+.hintp{background:var(--reveal);padding:8px 12px;border-radius:10px}
+.housefig{margin:10px 0 0}
+
+/* conductor tester */
+.testgrid{display:grid;gap:14px;align-items:start}
+@media(min-width:860px){.testgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.testgrid .board{max-width:400px;margin:0 auto}
+.sortcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sortcols .good h3{color:var(--ok)}.sortcols .bad h3{color:var(--bad)}
+.objlist{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.objlist li{display:flex;align-items:center;gap:6px;font-size:.85rem;animation:pop .3s both}
+.objlist li.empty{color:var(--mut);animation:none}
+.objs{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.objs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:14px;font-size:.85rem}
+.objs [aria-pressed=true]{border-color:var(--sel);background:var(--pickbg)}
+
+/* fault finder */
+.faultbox{max-width:640px}
