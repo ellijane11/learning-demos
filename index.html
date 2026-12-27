@@ -7,53 +7,175 @@
 <meta name="description" content="Ten free, interactive 40-minute lessons for ages 8 to 15: science, maths, history, geography, English and computer science. Each one has a question, short lessons, a hands-on activity, a quiz, a badge and a teacher page. No login, no student data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#f6f4ef;--pan:#fff;--ink:#1d1d24;--mut:#5a5b66;--line:#e3ded3}
-@media(prefers-color-scheme:dark){:root{--bg:#14151b;--pan:#1e2029;--ink:#f1f0ec;--mut:#b9bac6;--line:#33364a}}
+/* Exercise-book paper by day, chalkboard by night. Lesson cards are stickers taped onto the page. */
+:root{color-scheme:light dark;
+  --paper:#f4f8fe;--grid:#dce6f5;--ink:#18214a;--mut:#4a5378;--card:#ffffff;--card-ink:#18214a;--card-mut:#4a5378;
+  --tape:#ffd84d;--pen:#2f5bea;--shadow:rgba(24,33,74,.16);
+  --display:Grandstander,"Comic Sans MS",system-ui,sans-serif;--body:Lexend,system-ui,-apple-system,"Segoe UI",sans-serif}
+@media(prefers-color-scheme:dark){:root{--paper:#1c2a26;--grid:#26372f;--ink:#eef4ef;--mut:#b8c7bf;--pen:#9fc2ff;--shadow:rgba(0,0,0,.45)}}
 *{box-sizing:border-box}
-body{margin:0;font-family:Lexend,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-header{padding:56px 0 24px}
-h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 12px}
-.lead{font-size:1.15rem;color:var(--mut);max-width:62ch;margin:0}
-.flow{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0;padding:0;list-style:none;font-size:.85rem;font-weight:600}
-.flow li{padding:4px 12px;border-radius:99px;background:var(--pan);border:1px solid var(--line)}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));padding:24px 0 48px;margin:0;list-style:none}
-.card{display:flex;flex-direction:column;height:100%;background:var(--pan);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
-.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px #0002;outline:none}
-.card:focus-visible{box-shadow:0 0 0 4px var(--c)}
-.band{height:10px;background:var(--c)}
-.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.meta{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;font-weight:700;color:var(--mut)}
-.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-size:.85rem}
-h2{margin:4px 0 0;font-size:1.25rem}
-.q{margin:0;color:var(--mut);flex:1}
-.go{font-weight:700;color:var(--ink)}
-footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mut);font-size:.9rem}
-@media(prefers-reduced-motion:reduce){.card{transition:none}}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;font:400 1.0625rem/1.6 var(--body);color:var(--ink);background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:max(18px,4vw)}
+a{color:var(--pen)}
+:focus-visible{outline:3px solid var(--pen);outline-offset:4px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.05;margin:0}
+p{margin:0 0 1em;max-width:62ch}
+
+/* hero: the question, and the trailer taped beside it */
+.hero{display:grid;gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(36px,7vw,88px) clamp(28px,5vw,56px)}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+h1{font-size:clamp(2.4rem,4.9vw,4.1rem);letter-spacing:-.01em}
+h1 span{display:block}
+.lead{font-size:clamp(1.1rem,1.8vw,1.3rem);color:var(--mut);margin-top:22px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:.6em 1.4em;border-radius:999px;font:700 1.05rem var(--body);text-decoration:none;cursor:pointer;
+  border:2px solid var(--ink);color:var(--ink);background:transparent;box-shadow:0 4px 0 var(--ink);transition:translate .08s,box-shadow .08s}
+.btn.main{background:var(--ink);color:var(--paper)}
+.btn:active{translate:0 3px;box-shadow:0 1px 0 var(--ink)}
+.film{position:relative;margin:0;padding:12px;background:#fff;border-radius:12px;rotate:2deg;box-shadow:0 22px 44px var(--shadow)}
+.film video,.film img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:5px;background:#f4f8fe}
+.tape{position:absolute;width:132px;height:36px;background:var(--tape);opacity:.9;clip-path:polygon(3% 0,97% 5%,100% 50%,96% 100%,2% 95%,0 50%);pointer-events:none}
+.film .tape{top:-16px;left:calc(50% - 66px);rotate:-4deg}
+.film .t2{top:-4px;left:auto;right:-34px;rotate:40deg;width:96px}
+.film figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:12px 4px 2px;color:#4a5378;font-size:.9rem}
+.playpause{min-height:44px;padding:.35em 1.1em;border-radius:999px;border:2px solid #18214a;background:#18214a;color:#fff;font:600 .95rem var(--body);cursor:pointer;box-shadow:0 3px 0 #0b1030}
+.playpause:active{translate:0 2px;box-shadow:0 1px 0 #0b1030}
+
+/* filter by subject */
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding-block:8px 4px}
+.pick h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-right:auto}
+.pick button{min-height:44px;padding:.3em 1em;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 .95rem var(--body);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.count{flex-basis:100%;margin:0;color:var(--mut);font-size:.95rem}
+
+/* lesson stickers */
+.grid{list-style:none;margin:0;padding:28px 0 clamp(40px,6vw,72px);display:grid;gap:clamp(26px,3.4vw,40px) clamp(20px,2.6vw,32px);grid-template-columns:repeat(auto-fill,minmax(min(100%,262px),1fr))}
+.grid li[hidden]{display:none}
+.card{--t:0deg;position:relative;display:flex;flex-direction:column;height:100%;padding:10px 10px 18px;background:var(--card);color:var(--card-ink);text-decoration:none;
+  border-radius:10px;rotate:var(--t);box-shadow:0 12px 26px var(--shadow);transition:rotate .25s cubic-bezier(.2,1.4,.4,1),translate .25s cubic-bezier(.2,1.4,.4,1),box-shadow .25s}
+.grid li:nth-child(4n+1) .card{--t:-1.6deg}.grid li:nth-child(4n+2) .card{--t:1.2deg}.grid li:nth-child(4n+3) .card{--t:-.7deg}.grid li:nth-child(4n) .card{--t:1.8deg}
+.card:hover,.card:focus-visible{rotate:0deg;translate:0 -6px;box-shadow:0 20px 36px var(--shadow)}
+.card:focus-visible{outline:4px solid var(--c);outline-offset:4px}
+.card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:#eef2f8}
+.card .tape{top:-14px;left:calc(50% - 50px);width:100px;height:30px;rotate:calc(var(--t) * -2)}
+.chip{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin:14px 8px 0;font-size:.85rem;font-weight:700;color:var(--card-mut)}
+.chip::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+.card h3{font-size:1.45rem;margin:8px 8px 0;line-height:1.12;flex:1}
+.card .name{margin:12px 8px 0;font-weight:700;font-size:.95rem;color:color-mix(in srgb,var(--c),#000 32%)}
+
+/* how every lesson runs: a real sequence, so it is numbered */
+.how{padding-block:clamp(36px,6vw,72px);border-top:2px dashed var(--grid)}
+.how h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+.path{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:16px 0;counter-reset:s}
+.path li{counter-increment:s;display:flex;align-items:center;font-weight:600}
+.path li::before{content:counter(s);display:grid;place-items:center;flex:none;width:42px;height:42px;margin-right:10px;border-radius:50%;background:var(--card);color:var(--card-ink);
+  font:800 1.2rem var(--display);box-shadow:0 3px 0 var(--ink);border:2px solid var(--ink)}
+.path li:not(:last-child)::after{content:"";width:clamp(18px,3vw,40px);margin-inline:12px;border-top:3px dotted var(--mut)}
+.path li:last-child::before{background:var(--tape);color:#18214a}
+@media(max-width:700px){.path{flex-direction:column;gap:12px}.path li::after{display:none!important}}
+.teach{display:grid;gap:12px 40px;margin-top:clamp(32px,5vw,56px)}
+@media(min-width:860px){.teach{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}}
+.teach h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+.teach ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
+footer{padding-block:24px 48px;color:var(--mut);font-size:.95rem;border-top:2px dashed var(--grid)}
+
+/* one entrance, on load: the trailer tips onto the page */
+@media(prefers-reduced-motion:no-preference){
+  .film{animation:tip .9s .1s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes tip{from{opacity:0;rotate:-6deg;scale:.92}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}
 </style>
 </head>
 <body>
-<header class="wrap">
-  <h1>Ten interactive lessons</h1>
-  <p class="lead">Free 40-minute lessons for ages 8 to 15. They work on phones and classroom smartboards, and each one has a teacher page with goals, a lesson plan, a printable worksheet and a projector mode.</p>
-  <ul class="flow" aria-label="Every lesson follows the same steps"><li>Opening question</li><li>Prediction</li><li>Short lessons with quick checks</li><li>Hands-on activity</li><li>8-question quiz</li><li>Badge</li><li>Teacher page</li></ul>
+<header class="wrap hero">
+  <div>
+    <h1><span>Ten big questions.</span> <span>Pick one and find out.</span></h1>
+    <p class="lead">Free 40-minute lessons for ages 8 to 15, in science, maths, history, geography, English and computer science. They work on phones and on classroom smartboards.</p>
+    <div class="acts"><a class="btn main" href="#lessons">Choose a lesson</a><a class="btn" href="#how">How each lesson works</a></div>
+  </div>
+  <figure class="film">
+    <video id="trailer" muted loop playsinline preload="metadata" poster="assets/trailer-poster.webp" aria-label="Trailer: the opening question of each of the ten lessons, one after another, with its picture.">
+      <source src="assets/trailer.mp4" type="video/mp4">
+    </video>
+    <figcaption><button class="playpause" id="pp" type="button" aria-pressed="false" hidden>Pause trailer</button><span>A 28-second trailer, with no sound.</span></figcaption>
+    <span class="tape" aria-hidden="true"></span><span class="tape t2" aria-hidden="true"></span>
+  </figure>
 </header>
-<main class="wrap">
-  <ul class="grid">
-    <li><a class="card" href="solar-system-explorer/" style="--c:#ff7a45"><span class="band"></span><span class="body"><span class="meta"><span>Science · ages 10–13</span><span class="num">1</span></span><h2>Solar System Explorer</h2><p class="q">Could you jump over a car on the Moon?</p><span class="go">Start the lesson →</span></span></a></li>
-    <li><a class="card" href="fraction-kitchen/" style="--c:#e8432e"><span class="band"></span><span class="body"><span class="meta"><span>Maths · ages 8–11</span><span class="num">2</span></span><h2>Fraction Kitchen</h2><p class="q">Would you rather have 1/3 or 1/4 of a pizza?</p><span class="go">Start the lesson →</span></span></a></li>
-    <li><a class="card" href="human-body/" style="--c:#e5486a"><span class="band"></span><span class="body"><span class="meta"><span>Science · ages 9–12</span><span class="num">3</span></span><h2>Inside the Human Body</h2><p class="q">Where does your lunch go after you swallow it?</p><span class="go">Start the lesson →</span></span></a></li>
-    <li><a class="card" href="circuit-lab/" style="--c:#e0a800"><span class="band"></span><span class="body"><span class="meta"><span>Science · ages 11–14</span><span class="num">4</span></span><h2>Circuit Lab</h2><p class="q">Why do your home's lights stay on when one bulb fails?</p><span class="go">Start the lesson →</span></span></a></li>
-    <li><a class="card" href="geometry-studio/" style="--c:#3b5bdb"><span class="band"></span><span class="body"><span class="meta"><span>Maths · ages 11–14</span><span class="num">5</span></span><h2>Geometry Studio</h2><p class="q">Can you draw a triangle with two right angles?</p><span class="go">Start the lesson →</span></span></a></li>
-    <li><a class="card" href="probability-arcade/" style="--c:#e0428a"><span class="band"></span><span class="body"><span class="meta"><span>Maths · ages 12–15</span><span class="num">6</span></span><h2>Probability Arcade</h2><p class="q">A coin lands heads five times in a row. What comes next?</p><span class="go">Start the lesson →</span></span></a></li>
-    <li><a class="card" href="indus-valley/" style="--c:#b5502a"><span class="band"></span><span class="body"><span class="meta"><span>History · ages 11–13</span><span class="num">7</span></span><h2>Indus Valley Time Travel</h2><p class="q">How do we learn about people whose writing nobody can read?</p><span class="go">Start the lesson →</span></span></a></li>
-    <li><a class="card" href="volcano-lab/" style="--c:#d9480f"><span class="band"></span><span class="body"><span class="meta"><span>Geography · ages 11–14</span><span class="num">8</span></span><h2>Volcano and Earthquake Lab</h2><p class="q">Why do some volcanoes ooze while others explode?</p><span class="go">Start the lesson →</span></span></a></li>
-    <li><a class="card" href="grammar-detective/" style="--c:#b5730c"><span class="band"></span><span class="body"><span class="meta"><span>English · ages 9–12</span><span class="num">9</span></span><h2>Grammar Detective</h2><p class="q">How can one comma save Grandma?</p><span class="go">Start the lesson →</span></span></a></li>
-    <li><a class="card" href="robot-maze/" style="--c:#0c8f6f"><span class="band"></span><span class="body"><span class="meta"><span>Computer Science · ages 9–13</span><span class="num">10</span></span><h2>Robot Maze</h2><p class="q">Can you give instructions so clear that a robot cannot get them wrong?</p><span class="go">Start the lesson →</span></span></a></li>
-  </ul>
+
+<main id="lessons">
+  <div class="wrap">
+    <div class="pick">
+      <h2>Pick a question</h2>
+      <div role="group" aria-label="Show lessons by subject" id="filters">
+        <button type="button" aria-pressed="true" data-s="all">All</button>
+        <button type="button" aria-pressed="false" data-s="Science">Science</button>
+        <button type="button" aria-pressed="false" data-s="Maths">Maths</button>
+        <button type="button" aria-pressed="false" data-s="English">English</button>
+        <button type="button" aria-pressed="false" data-s="History">History</button>
+        <button type="button" aria-pressed="false" data-s="Geography">Geography</button>
+        <button type="button" aria-pressed="false" data-s="Computer science">Computer science</button>
+      </div>
+      <p class="count" id="count" aria-live="polite">Showing all 10 lessons.</p>
+    </div>
+    <ul class="grid" id="grid">
+      <li data-s="Science"><a class="card" href="solar-system-explorer/" style="--c:#ff7a45"><span class="tape" aria-hidden="true"></span><img src="assets/cards/solar-system-explorer.webp" alt="" width="560" height="420" loading="lazy"><span class="chip">Science, ages 10–13</span><h3>Could you jump over a car on the Moon?</h3><span class="name">Solar System Explorer</span></a></li>
+      <li data-s="Maths"><a class="card" href="fraction-kitchen/" style="--c:#e8432e"><span class="tape" aria-hidden="true"></span><img src="assets/cards/fraction-kitchen.webp" alt="" width="560" height="420" loading="lazy"><span class="chip">Maths, ages 8–11</span><h3>Would you rather have 1/3 or 1/4 of a pizza?</h3><span class="name">Fraction Kitchen</span></a></li>
+      <li data-s="Science"><a class="card" href="human-body/" style="--c:#e5486a"><span class="tape" aria-hidden="true"></span><img src="assets/cards/human-body.webp" alt="" width="560" height="420" loading="lazy"><span class="chip">Science, ages 9–12</span><h3>Where does your lunch go after you swallow it?</h3><span class="name">Inside the Human Body</span></a></li>
+      <li data-s="Science"><a class="card" href="circuit-lab/" style="--c:#c99700"><span class="tape" aria-hidden="true"></span><img src="assets/cards/circuit-lab.webp" alt="" width="560" height="420" loading="lazy"><span class="chip">Science, ages 11–14</span><h3>Why do your home's lights stay on when one bulb fails?</h3><span class="name">Circuit Lab</span></a></li>
+      <li data-s="Maths"><a class="card" href="geometry-studio/" style="--c:#3b5bdb"><span class="tape" aria-hidden="true"></span><img src="assets/cards/geometry-studio.webp" alt="" width="560" height="420" loading="lazy"><span class="chip">Maths, ages 11–14</span><h3>Can you draw a triangle with two right angles?</h3><span class="name">Geometry Studio</span></a></li>
+      <li data-s="Maths"><a class="card" href="probability-arcade/" style="--c:#e0428a"><span class="tape" aria-hidden="true"></span><img src="assets/cards/probability-arcade.webp" alt="" width="560" height="420" loading="lazy"><span class="chip">Maths, ages 12–15</span><h3>A coin lands heads five times in a row. What comes next?</h3><span class="name">Probability Arcade</span></a></li>
+      <li data-s="History"><a class="card" href="indus-valley/" style="--c:#b5502a"><span class="tape" aria-hidden="true"></span><img src="assets/cards/indus-valley.webp" alt="" width="560" height="420" loading="lazy"><span class="chip">History, ages 11–13</span><h3>How do we learn about people whose writing nobody can read?</h3><span class="name">Indus Valley Time Travel</span></a></li>
+      <li data-s="Geography"><a class="card" href="volcano-lab/" style="--c:#d9480f"><span class="tape" aria-hidden="true"></span><img src="assets/cards/volcano-lab.webp" alt="" width="560" height="420" loading="lazy"><span class="chip">Geography, ages 11–14</span><h3>Why do some volcanoes ooze while others explode?</h3><span class="name">Volcano and Earthquake Lab</span></a></li>
+      <li data-s="English"><a class="card" href="grammar-detective/" style="--c:#b5730c"><span class="tape" aria-hidden="true"></span><img src="assets/cards/grammar-detective.webp" alt="" width="560" height="420" loading="lazy"><span class="chip">English, ages 9–12</span><h3>How can one comma save Grandma?</h3><span class="name">Grammar Detective</span></a></li>
+      <li data-s="Computer science"><a class="card" href="robot-maze/" style="--c:#0c8f6f"><span class="tape" aria-hidden="true"></span><img src="assets/cards/robot-maze.webp" alt="" width="560" height="420" loading="lazy"><span class="chip">Computer science, ages 9–13</span><h3>Can you give instructions so clear that a robot cannot get them wrong?</h3><span class="name">Robot Maze</span></a></li>
+    </ul>
+  </div>
+
+  <section class="wrap how" id="how">
+    <h2>How each lesson works</h2>
+    <ol class="path">
+      <li>Opening question</li><li>Your prediction</li><li>Short lessons with quick checks</li><li>Hands-on activity</li><li>8-question quiz</li><li>Your badge</li>
+    </ol>
+    <div class="teach">
+      <h2>For teachers</h2>
+      <div>
+        <p>Every lesson has a teacher page, linked at the top of each lesson. It includes:</p>
+        <ul><li>learning goals and a 40-minute lesson plan</li><li>a printable worksheet, with answers</li><li>a sample class dashboard</li><li>projector mode for smartboards, with clicker support</li></ul>
+      </div>
+    </div>
+  </section>
 </main>
+
 <footer class="wrap"><p>No login. No student data collected. Voice, where a lesson has it, only plays when you press Play, and the same words are always on screen.</p></footer>
+
+<script>
+// trailer: plays muted on its own unless the device asks for reduced motion; the button always pauses or plays it
+(() => {
+  const v = document.getElementById('trailer'), b = document.getElementById('pp');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const label = () => { b.textContent = v.paused ? 'Play trailer' : 'Pause trailer'; b.setAttribute('aria-pressed', !v.paused); };
+  b.hidden = false;
+  v.addEventListener('play', label); v.addEventListener('pause', label);
+  b.addEventListener('click', () => { v.paused ? v.play() : v.pause(); });
+  if (!calm) v.play().catch(label);
+  label();
+})();
+// filter the stickers by subject
+(() => {
+  const bs = [...document.querySelectorAll('#filters button')], items = [...document.querySelectorAll('#grid li')], count = document.getElementById('count');
+  bs.forEach(b => b.addEventListener('click', () => {
+    const s = b.dataset.s;
+    bs.forEach(x => x.setAttribute('aria-pressed', x === b));
+    let n = 0;
+    items.forEach(li => { const on = s === 'all' || li.dataset.s === s; li.hidden = !on; n += on; });
+    count.textContent = s === 'all' ? 'Showing all 10 lessons.' : `Showing ${n} ${s === 'English' ? s : s.toLowerCase()} ${n === 1 ? 'lesson' : 'lessons'}.`;
+  }));
+})();
+</script>
 </body>
 </html>
