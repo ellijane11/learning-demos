@@ -1,7 +1,7 @@
 /* Shared lesson engine for the demo learning sites.
    Flow: opening question → prediction → lessons with quick checks → explore → final quiz → results → teacher page.
    Reads window.SITE (content), window.ART (pictures) and window.EXPLORE (the main interactive).
-   Optional SITE settings: voice:false (sound effects only), exploreLabel, journey, safety, winLine, predict.art.
+   Optional SITE settings: voice:false (sound effects only), voiceLessons:false (voice only in the explore step), exploreLabel, journey, safety, winLine, predict.art.
    Lesson checks and quiz questions may name a picture with fig: 'artName' (a function in ART).
    Nothing is saved or sent: progress lives in this page only. */
 (() => {
@@ -89,7 +89,7 @@
     });
   }
   new MutationObserver(fillVoice).observe(app, { childList: true, subtree: true });
-  const vbar = id => VOICE ? `<div class="voice" data-t="${id}"></div>` : '';
+  const vbar = id => VOICE && S.voiceLessons !== false ? `<div class="voice" data-t="${id}"></div>` : '';
   function setMute() {
     const b = $('#mute');
     b.textContent = VOICE ? (st.muted ? 'Unmute' : 'Mute') : (st.muted ? 'Sound on' : 'Sound off');
