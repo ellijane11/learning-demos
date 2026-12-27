@@ -94,8 +94,8 @@
       <div class="chips" role="group" aria-label="Activity">${S.activities.map(x => `<button data-actv="${x.id}" aria-pressed="${ex.act === x.id}">${x.name}</button>`).join('')}</div>
       <div class="heartgrid">
         <div class="panel hbox" style="--dur:${(60 / a.bpm).toFixed(3)}s;--bdur:${(60 / a.br).toFixed(2)}s">
-          <svg viewBox="130 190 62 62" class="bigheart" role="img" aria-label="A heart beating ${a.bpm} times a minute"><g class="beat">${A.ORG.heart()}</g></svg>
-          <svg viewBox="88 164 124 108" class="biglungs" role="img" aria-label="Lungs breathing ${a.br} times a minute"><g class="breathe">${A.ORG.lungs()}</g></svg>
+          <img src="img/heart.webp" class="bigheart beat" alt="A heart beating ${a.bpm} times a minute">
+          <img src="img/lungs.webp" class="biglungs breathe" alt="Lungs breathing ${a.br} times a minute">
           <div class="nums"><p><b class="big-num">${a.bpm}</b> heartbeats a minute</p><p><b class="big-num">${a.br}</b> breaths a minute</p></div>
           <p>${why}</p>
         </div>
@@ -115,8 +115,8 @@
   /* ---------- organ puzzle ---------- */
   function puzzle(box) {
     const left = PUZ.filter(id => !ex.placed.includes(id)), done = !left.length;
-    const slots = PUZ.map(id => ex.placed.includes(id) ? `<g class="placed">${A.ORG[id]()}</g>`
-      : `<g class="slot ghostorg" data-slot="${id}" role="button" tabindex="0" aria-label="Empty space ${WHERE[id]}">${A.ORG[id]()}</g>`).join('');
+    const slots = PUZ.map(id => ex.placed.includes(id) ? `<g class="placed">${A.pic(id)}</g>`
+      : `<g class="slot ghostorg" data-slot="${id}" role="button" tabindex="0" aria-label="Empty space ${WHERE[id]}">${A.pic(id)}${A.hitG(id)}</g>`).join('');
     box.innerHTML = `<p class="lead">Choose an organ, then tap where it belongs in the body.</p>
       <div class="mapgrid">
         <div class="mapbody">${A.body({ layers: [], label: 'Organ puzzle. Tap an empty space.', extra: slots })}</div>
