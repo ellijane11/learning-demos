@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten Interactive Lessons</title>
+<meta name="description" content="Ten free, interactive 40-minute lessons for ages 8 to 15: science, maths, history, geography, English and computer science. Each one has a question, short lessons, a hands-on activity, a quiz, a badge and a teacher page. No login, no student data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ef;--pan:#fff;--ink:#1d1d24;--mut:#5a5b66;--line:#e3ded3}
+@media(prefers-color-scheme:dark){:root{--bg:#14151b;--pan:#1e2029;--ink:#f1f0ec;--mut:#b9bac6;--line:#33364a}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lexend,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 24px}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 12px}
+.lead{font-size:1.15rem;color:var(--mut);max-width:62ch;margin:0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0;padding:0;list-style:none;font-size:.85rem;font-weight:600}
+.flow li{padding:4px 12px;border-radius:99px;background:var(--pan);border:1px solid var(--line)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));padding:24px 0 48px;margin:0;list-style:none}
+.card{display:flex;flex-direction:column;height:100%;background:var(--pan);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px #0002;outline:none}
+.card:focus-visible{box-shadow:0 0 0 4px var(--c)}
+.band{height:10px;background:var(--c)}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;font-weight:700;color:var(--mut)}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-size:.85rem}
+h2{margin:4px 0 0;font-size:1.25rem}
+.q{margin:0;color:var(--mut);flex:1}
+.go{font-weight:700;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mut);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Ten interactive lessons</h1>
+  <p class="lead">Free 40-minute lessons for ages 8 to 15. They work on phones and classroom smartboards, and each one has a teacher page with goals, a lesson plan, a printable worksheet and a projector mode.</p>
+  <ul class="flow" aria-label="Every lesson follows the same steps"><li>Opening question</li><li>Prediction</li><li>Short lessons with quick checks</li><li>Hands-on activity</li><li>8-question quiz</li><li>Badge</li><li>Teacher page</li></ul>
+</header>
+<main class="wrap">
+  <ul class="grid">
+    <li><a class="card" href="solar-system-explorer/" style="--c:#ff7a45"><span class="band"></span><span class="body"><span class="meta"><span>Science · ages 10–13</span><span class="num">1</span></span><h2>Solar System Explorer</h2><p class="q">Could you jump over a car on the Moon?</p><span class="go">Start the lesson →</span></span></a></li>
+    <li><a class="card" href="fraction-kitchen/" style="--c:#e8432e"><span class="band"></span><span class="body"><span class="meta"><span>Maths · ages 8–11</span><span class="num">2</span></span><h2>Fraction Kitchen</h2><p class="q">Would you rather have 1/3 or 1/4 of a pizza?</p><span class="go">Start the lesson →</span></span></a></li>
+    <li><a class="card" href="human-body/" style="--c:#e5486a"><span class="band"></span><span class="body"><span class="meta"><span>Science · ages 9–12</span><span class="num">3</span></span><h2>Inside the Human Body</h2><p class="q">Where does your lunch go after you swallow it?</p><span class="go">Start the lesson →</span></span></a></li>
+    <li><a class="card" href="circuit-lab/" style="--c:#e0a800"><span class="band"></span><span class="body"><span class="meta"><span>Science · ages 11–14</span><span class="num">4</span></span><h2>Circuit Lab</h2><p class="q">Why do your home's lights stay on when one bulb fails?</p><span class="go">Start the lesson →</span></span></a></li>
+    <li><a class="card" href="geometry-studio/" style="--c:#3b5bdb"><span class="band"></span><span class="body"><span class="meta"><span>Maths · ages 11–14</span><span class="num">5</span></span><h2>Geometry Studio</h2><p class="q">Can you draw a triangle with two right angles?</p><span class="go">Start the lesson →</span></span></a></li>
+    <li><a class="card" href="probability-arcade/" style="--c:#e0428a"><span class="band"></span><span class="body"><span class="meta"><span>Maths · ages 12–15</span><span class="num">6</span></span><h2>Probability Arcade</h2><p class="q">A coin lands heads five times in a row. What comes next?</p><span class="go">Start the lesson →</span></span></a></li>
+    <li><a class="card" href="indus-valley/" style="--c:#b5502a"><span class="band"></span><span class="body"><span class="meta"><span>History · ages 11–13</span><span class="num">7</span></span><h2>Indus Valley Time Travel</h2><p class="q">How do we learn about people whose writing nobody can read?</p><span class="go">Start the lesson →</span></span></a></li>
+    <li><a class="card" href="volcano-lab/" style="--c:#d9480f"><span class="band"></span><span class="body"><span class="meta"><span>Geography · ages 11–14</span><span class="num">8</span></span><h2>Volcano and Earthquake Lab</h2><p class="q">Why do some volcanoes ooze while others explode?</p><span class="go">Start the lesson →</span></span></a></li>
+    <li><a class="card" href="grammar-detective/" style="--c:#b5730c"><span class="band"></span><span class="body"><span class="meta"><span>English · ages 9–12</span><span class="num">9</span></span><h2>Grammar Detective</h2><p class="q">How can one comma save Grandma?</p><span class="go">Start the lesson →</span></span></a></li>
+    <li><a class="card" href="robot-maze/" style="--c:#0c8f6f"><span class="band"></span><span class="body"><span class="meta"><span>Computer Science · ages 9–13</span><span class="num">10</span></span><h2>Robot Maze</h2><p class="q">Can you give instructions so clear that a robot cannot get them wrong?</p><span class="go">Start the lesson →</span></span></a></li>
+  </ul>
+</main>
+<footer class="wrap"><p>No login. No student data collected. Voice, where a lesson has it, only plays when you press Play, and the same words are always on screen.</p></footer>
+</body>
+</html>
