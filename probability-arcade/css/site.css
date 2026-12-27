@@ -1,0 +1,60 @@
+/* Probability Arcade: a dark arcade room with neon pink and sky blue, plus the parts only this site has */
+:root{color-scheme:dark;--bg:#1b1538;--bg2:#241d4a;--pan:#261f50;--pan2:#2e265e;--line:#463c86;--ink:#f4f1ff;--mut:#c2bbe4;
+  --acc:#ff5fa2;--acc-ink:#1b0f22;--acc2:#ff9cc6;--sel:#3fb6ff;--sel-ink:#06223a;--ok:#3ddc84;--bad:#ff7d8f;
+  --okbg:#173d2c;--badbg:#4a1f33;--pickbg:#173459;--top:#1b1538f2;--reveal:#3a2a5a;--shadow:#00000066;
+  --hfont:"Bungee",Lexend,system-ui,sans-serif}
+h1,h2{font-weight:400;letter-spacing:.01em}
+.hero-art{background:#1b1538}
+.neon{animation:neon 3s ease-in-out infinite}
+@keyframes neon{50%{stroke:#ff9cc6;filter:drop-shadow(0 0 6px #ff5fa2)}}
+
+.agrid{display:grid;gap:16px;align-items:start;margin-top:12px}
+@media(min-width:900px){.agrid{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
+.machine{border:2px solid var(--line);background:linear-gradient(180deg,var(--pan2),var(--pan))}
+.center{text-align:center;justify-content:center}
+.mut{color:var(--mut)}
+.chart{display:block;width:100%;height:auto}
+.runbtns button{min-width:5.5em}
+
+/* coin */
+.coinbox{display:flex;justify-content:center;padding:10px 0;perspective:600px}
+.coin.flipping{animation:flip .7s ease-out}
+@keyframes flip{0%{transform:translateY(0) scaleX(1)}20%{transform:translateY(-40px) scaleX(0)}40%{transform:translateY(-70px) scaleX(1)}60%{transform:translateY(-40px) scaleX(0)}100%{transform:translateY(0) scaleX(1)}}
+.coin.idle{opacity:.7}
+.spinflip{animation:spinflip 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spinflip{0%,60%,100%{transform:scaleX(1)}70%,90%{transform:scaleX(0)}80%{transform:scaleX(-1)}}
+.stats{display:flex;gap:24px;flex-wrap:wrap}.stats p{margin:0}
+.lastrow{display:flex;flex-wrap:wrap;gap:3px;min-height:26px}
+.lastrow i{font-style:normal;font-weight:700;font-size:.8rem;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#ffcf3f;color:#5a3d00}
+.lastrow i.T{background:#9b8cff;color:#14102e}
+.streak{background:var(--reveal);border-radius:12px;padding:8px 12px}
+
+/* dice */
+.dicebox{display:flex;justify-content:center;gap:16px;padding:10px 0}
+.die.rolling{animation:roll .5s ease-out}
+@keyframes roll{0%{transform:rotate(-200deg) scale(.6)}70%{transform:rotate(15deg) scale(1.05)}100%{transform:none}}
+
+/* spinner */
+.wheel{display:block;width:min(320px,100%);height:auto;margin:0 auto}
+#wheel.spinning{transition:transform 2.2s cubic-bezier(.15,.85,.25,1)}
+.sec{cursor:pointer;outline:none}.sec:hover path,.sec:focus-visible path{stroke:#fff;stroke-width:5}
+.probs{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:4px}
+.probs li{display:flex;align-items:center;gap:8px}
+
+/* bag */
+.bagsvg{display:block;width:min(300px,100%);height:auto;margin:0 auto}
+.popout{animation:popout .5s both}
+@keyframes popout{from{transform:translate(-90px,90px) scale(.3);opacity:0}}
+.guess{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.guess div{display:flex;align-items:center;gap:6px}
+.guess button{width:40px;height:40px;padding:0;min-height:40px}
+.guess b{min-width:1.4em;text-align:center;font-size:1.2rem}
+
+/* fair or unfair */
+.host{display:flex;align-items:center;gap:12px}
+.speech{position:relative;background:var(--pan);border:2px solid var(--sel);border-radius:16px;padding:10px 14px;font-weight:600}
+.decide button{flex:1}
+.fairend{text-align:center;max-width:620px;margin:0 auto}
+.bitsvg{display:block;flex:none}
+.blink{animation:blink 2s steps(1) infinite}
+@keyframes blink{50%{opacity:.35}}
