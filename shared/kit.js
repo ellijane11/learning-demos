@@ -369,13 +369,13 @@
   function badge(name, date) {
     const cs = getComputedStyle(document.documentElement), c = v => cs.getPropertyValue(v).trim();
     return `<svg viewBox="0 0 240 300" role="img" aria-label="${name} badge">
-      <defs><path id="barc" d="M37 120A83 83 0 0 1 203 120"/></defs>
+      <defs><path id="barc" d="M37 120A83 83 0 0 1 203 120"/><path id="barc2" d="M34 120A86 86 0 0 0 206 120"/></defs>
       <path d="M78 190L58 292L92 274L110 296L120 200Z" fill="${c('--sel')}"/><path d="M162 190L182 292L148 274L130 296L120 200Z" fill="${c('--sel')}" opacity=".8"/>
       <circle cx="120" cy="120" r="94" fill="${c('--acc')}"/><circle cx="120" cy="120" r="88" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
       <circle cx="120" cy="120" r="72" fill="${c('--pan')}"/>
       <g transform="translate(120 122) scale(.9)">${A.icon ? A.icon() : ''}</g>
       <text font-size="15" font-weight="700" fill="${c('--acc-ink')}" font-family="Lexend,system-ui,sans-serif"><textPath href="#barc" startOffset="50%" text-anchor="middle">${name}</textPath></text>
-      <text x="120" y="208" text-anchor="middle" font-size="13" font-weight="600" fill="${c('--acc-ink')}" font-family="Lexend,system-ui,sans-serif">${date}</text></svg>`;
+      <text font-size="12" font-weight="600" fill="${c('--acc-ink')}" font-family="Lexend,system-ui,sans-serif"><textPath href="#barc2" startOffset="50%" text-anchor="middle">${date}</textPath></text></svg>`;
   }
 
   /* ---------- teacher page ---------- */
