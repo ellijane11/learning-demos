@@ -1,0 +1,99 @@
+/* Volcano and Earthquake Lab: lava orange, ocean blue and warm stone, plus the parts only this site has */
+:root{color-scheme:light;--bg:#f7f4f0;--bg2:#ece5dc;--pan:#fffdfa;--pan2:#f3ede5;--line:#ddd2c4;--ink:#22201e;--mut:#5f5750;
+  --acc:#d9480f;--acc-ink:#ffffff;--acc2:#a8380b;--sel:#1971c2;--sel-ink:#ffffff;--ok:#2b7a3d;--bad:#b3263c;
+  --okbg:#e4f3e3;--badbg:#fbe3e3;--pickbg:#e0edf9;--top:#f7f4f0f2;--reveal:#fde8d9;--shadow:#3a241426;
+  --hfont:"Rubik",system-ui,sans-serif}
+:root[data-theme=dark]{color-scheme:dark;--bg:#161413;--bg2:#221e1b;--pan:#24201d;--pan2:#2e2925;--line:#4a423b;--ink:#f6f0ea;--mut:#cfc4b8;
+  --acc:#ff7a3d;--acc-ink:#1d0a02;--acc2:#ffa577;--sel:#5aa9ec;--sel-ink:#041a2e;--ok:#6fd38a;--bad:#ff8494;--okbg:#173a22;--badbg:#45202a;--pickbg:#132c44;--top:#161413f2;--reveal:#3d2617}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#161413;--bg2:#221e1b;--pan:#24201d;--pan2:#2e2925;--line:#4a423b;--ink:#f6f0ea;--mut:#cfc4b8;
+  --acc:#ff7a3d;--acc-ink:#1d0a02;--acc2:#ffa577;--sel:#5aa9ec;--sel-ink:#041a2e;--ok:#6fd38a;--bad:#ff8494;--okbg:#173a22;--badbg:#45202a;--pickbg:#132c44;--top:#161413f2;--reveal:#3d2617}}
+.hero-art{background:#cfe7f5}
+
+/* lesson figures */
+.figpair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cappair{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;font-size:.88rem;color:var(--mut);margin-top:6px}
+.fig3{display:grid;gap:10px}
+.fig3 svg{max-height:230px}
+.volc,.plates,.epimap,.towersvg,.wmap,.kid{display:block;width:100%;height:auto;border-radius:16px}
+.wave{animation:wave 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.wave:nth-child(4){animation-delay:.3s}.wave:nth-child(5){animation-delay:.6s}.wave:nth-child(6){animation-delay:.9s}
+@keyframes wave{from{opacity:0;transform:scale(.7)}40%{opacity:1}}
+
+/* eruptions */
+.lavaflow path{stroke-dasharray:100;animation:flow 2.4s ease-out both}
+@keyframes flow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.fountain{animation:spurt .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes spurt{from{transform:scaleY(.7)}to{transform:scaleY(1.15)}}
+.ash circle{animation:rise 3s ease-out both;transform-box:fill-box;transform-origin:center}
+.ash circle:nth-child(2){animation-delay:.15s}.ash circle:nth-child(3){animation-delay:.3s}.ash circle:nth-child(4){animation-delay:.45s}.ash circle:nth-child(5){animation-delay:.6s}.ash circle:nth-child(6){animation-delay:.75s}.ash circle:nth-child(7){animation-delay:.9s}
+@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.3)}}
+.ash.small circle{animation:puff 3s ease-in-out infinite alternate}
+@keyframes puff{to{transform:translateY(-8px) scale(1.08)}}
+.bombs circle{animation:bomb 1.6s ease-in calc(var(--i) * .2s) infinite}
+@keyframes bomb{from{transform:translate(0,40px);opacity:0}30%{opacity:1}to{transform:translate(0,-30px);opacity:0}}
+.mflow{animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.jolt{animation:blink .4s ease-in-out 3}
+@keyframes blink{50%{opacity:0}}
+
+/* lab layout */
+.wgrid{display:grid;gap:16px;align-items:start;margin-top:12px}
+@media(min-width:900px){.wgrid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.wgrid figure{margin:0}
+label.rng{display:block;margin:14px 0}
+label.rng span{display:block;margin-bottom:4px}
+label.rng input{width:100%}
+.egoals{list-style:none;padding:0;display:grid;gap:6px;margin:12px 0}
+.egoals li{padding:6px 10px;border-radius:10px;background:var(--pan2)}
+.egoals .done{background:var(--okbg);color:var(--ok);font-weight:700}
+.log{border-collapse:collapse;width:100%;font-size:.88rem;margin-top:10px}
+.log caption{text-align:left;font-weight:700;margin-bottom:4px}
+.log th,.log td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+.stations td button{padding:.35em .8em;font-size:.85rem}
+.st0{color:#d9480f}.st1{color:#1971c2}.st2{color:#2f9e44}
+.tapzone{cursor:crosshair;outline:none}
+.tapzone:focus-visible{stroke:var(--sel);stroke-width:6}
+.grow{animation:grow .7s ease-out both;transform-box:fill-box;transform-origin:center}
+@keyframes grow{from{transform:scale(0)}}
+.pulse circle:last-child{animation:wave 1.4s ease-out infinite}
+
+/* shake table */
+.mission{background:var(--reveal);border-radius:12px;padding:10px 14px;margin:10px 0}
+.mission.done{background:var(--okbg);color:var(--ok)}
+.steprow{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:10px}
+.steprow b{min-width:2ch;text-align:center;font-size:1.3rem}
+.steprow button{width:44px;height:44px;padding:0;font-size:1.3rem}
+.tog{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;margin:6px 0;gap:2px}
+.tog span{font-size:.82rem;font-weight:400;color:var(--mut)}
+.tog[aria-pressed=true]{border-color:var(--sel);background:var(--pickbg)}
+.table.shaking{animation:shake .14s ease-in-out infinite alternate}
+.table.shaking.p1{--amp:2px}.table.shaking.p2{--amp:4px}.table.shaking.p3{--amp:7px}.table.shaking.p4{--amp:10px}.table.shaking.p5{--amp:14px}
+@keyframes shake{from{transform:translateX(calc(var(--amp) * -1))}to{transform:translateX(var(--amp))}}
+.tower{transform-box:fill-box;transform-origin:50% 100%}
+.tower.wobbles{animation:wob .5s ease-in-out 3}
+@keyframes wob{25%{transform:skewX(4deg)}75%{transform:skewX(-4deg)}}
+.tower.falls{animation:fall .9s cubic-bezier(.5,0,.8,.4) forwards}
+@keyframes fall{to{transform:rotate(68deg) translate(10px,0)}}
+
+/* map */
+.mapbox{margin:12px 0 0}
+.mpin{cursor:pointer;outline:none}
+.mpin:hover path,.mpin:hover circle:last-child,.mpin:focus-visible path,.mpin:focus-visible circle:last-child{stroke:#22201e;stroke-width:3}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;margin-top:8px;color:var(--mut)}
+.key .k1{color:#d6336c;font-weight:700}.key .k2{color:#e8590c;font-weight:700}.key .k3{color:#7048e8;font-weight:700}
+
+/* safety */
+.safegrid{display:grid;gap:12px;margin:12px 0}
+@media(min-width:700px){.safegrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1150px){.safegrid{grid-template-columns:repeat(4,1fr)}}
+.stepcard h3{margin:8px 0 4px}
+.stepcard .kid{max-width:260px}
+.drill{margin:16px 0;text-align:center}
+.drill .opts{justify-content:center}
+.seq{display:flex;justify-content:center;gap:8px;margin:10px 0}
+.slot{min-width:96px;padding:8px 10px;border-radius:12px;border:2px dashed var(--line);font-weight:700;color:var(--mut)}
+.drill.quaking{animation:shake .12s ease-in-out infinite alternate;--amp:3px;border-color:var(--acc)}
+.drill.quaking .fb{font-size:1.4rem}
+.scen{display:grid;gap:12px}
+@media(min-width:900px){.scen{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.table.shaking,.drill.quaking,.tower.wobbles{animation:none}.tower.falls{animation-duration:.01s}.wave,.bombs circle,.ash circle,.fountain{animation:none}}
