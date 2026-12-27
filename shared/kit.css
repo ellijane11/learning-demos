@@ -53,7 +53,7 @@ button:disabled:hover{border-color:var(--line)}
 .steps a.done{color:var(--ink);border-color:var(--line)}
 .steps a.on{background:var(--acc);color:var(--acc-ink);font-weight:700}
 @media(min-width:1180px){.steps{order:0;flex:0 1 auto;padding:0}}
-@media(max-width:600px){.top{position:static}html{scroll-padding-top:16px}}
+@media(max-width:600px){.top{position:relative}html{scroll-padding-top:16px}}
 .safety{max-width:none;margin:0;background:var(--safebg,#fff3c4);color:var(--safeink,#4a3500);font-weight:600;text-align:center;padding:8px max(16px,4vw);font-size:.95rem;border-bottom:1px solid var(--line)}
 
 /* start */
@@ -188,3 +188,56 @@ input[type=number],input[type=text],select{font-family:inherit;font-size:1rem;mi
   .band{padding:0}.tsec{border:0;margin:0;padding:0}
   .sheet{border:0;border-radius:0;padding:0;max-width:none;margin:0}
 }
+
+/* ---------- fun layer: tactile buttons, answer feedback, progress and celebrations ----------
+   Written with :where() so it has no specificity: any site's own button styles still win. */
+:where(button,.btn){--edge:color-mix(in srgb,var(--line),#000 22%);box-shadow:0 4px 0 var(--edge);transition:border-color .15s,background .15s,filter .15s,translate .08s,box-shadow .08s}
+:where(button.main,.btn.main){--edge:color-mix(in srgb,var(--acc),#000 30%)}
+:where(.tabs button[aria-selected=true],.seg [aria-pressed=true]){--edge:color-mix(in srgb,var(--sel),#000 30%)}
+:where(.opt.right){--edge:color-mix(in srgb,var(--ok),#000 20%)}
+:where(.opt.wrong){--edge:color-mix(in srgb,var(--bad),#000 20%)}
+:where(button,.btn):active:not(:disabled){translate:0 3px;box-shadow:0 1px 0 var(--edge)}
+:where(button:disabled){box-shadow:none}
+:where(.voice button,.tools-top button,.tools-top .btn){box-shadow:0 3px 0 var(--edge)}
+
+.opt.right{animation:kit-pop .45s cubic-bezier(.2,1.6,.4,1)}
+.opt.wrong{animation:kit-shake .4s}
+.streak{display:inline-block;margin:0 .3em;padding:.1em .7em;border-radius:999px;background:var(--ok);color:#fff;font-weight:700;font-size:.9rem;animation:kit-pop .5s cubic-bezier(.2,1.6,.4,1)}
+.qdots i{transition:background .3s,transform .3s}
+.qdots i.now{transform:scaleY(1.5)}
+
+/* how far through the lesson you are, as a bar under the header */
+.top::after{content:"";position:absolute;left:0;bottom:-1px;height:4px;width:calc(var(--prog,0)*100%);background:var(--acc);border-radius:0 4px 4px 0;transition:width .6s cubic-bezier(.3,1.3,.5,1)}
+
+/* a new screen eases in (not the explore step, which redraws as you play) */
+body:not([data-view=explore]) #app>section{animation:kit-viewin .3s ease-out}
+@keyframes kit-viewin{from{opacity:0;translate:0 10px}}
+
+/* the start screen arrives in one sequence: question, words, buttons, then the picture tips into place */
+body[data-view=start] .hero-txt>*{animation:kit-rise .55s cubic-bezier(.2,1,.3,1) both}
+body[data-view=start] .hero-txt>:nth-child(2){animation-delay:.08s}
+body[data-view=start] .hero-txt>:nth-child(3){animation-delay:.18s}
+body[data-view=start] .hero-txt>:nth-child(n+4){animation-delay:.28s}
+body[data-view=start] .hero-art{animation:kit-tipin .8s .15s cubic-bezier(.2,1.4,.4,1) both}
+body[data-view=start] .journey li{animation:kit-pop .45s cubic-bezier(.2,1.6,.4,1) both}
+body[data-view=start] .journey li:nth-child(2){animation-delay:.06s}body[data-view=start] .journey li:nth-child(3){animation-delay:.12s}
+body[data-view=start] .journey li:nth-child(4){animation-delay:.18s}body[data-view=start] .journey li:nth-child(n+5){animation-delay:.24s}
+@keyframes kit-tipin{from{opacity:0;rotate:-4deg;scale:.9}}
+
+/* results: the badge spins in over a slowly turning sunburst */
+.badge{position:relative;isolation:isolate}
+.badge::before{content:"";position:absolute;inset:-12%;z-index:-1;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--acc),transparent 70%) 0 10deg,transparent 10deg 20deg);
+  mask:radial-gradient(closest-side,#000 45%,transparent);animation:kit-spin 18s linear infinite,kit-fadein 1s both}
+.badge svg{animation:kit-badgein 1s cubic-bezier(.2,1.5,.4,1) both}
+.scorebox{animation:kit-pop .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes kit-badgein{from{opacity:0;scale:.3;rotate:-200deg}}
+@keyframes kit-spin{to{rotate:360deg}}
+@keyframes kit-fadein{from{opacity:0}}
+.check:has(.fb.good){border-color:var(--ok);transition:border-color .3s}
+
+@keyframes kit-pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+@keyframes kit-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes kit-rise{from{opacity:0;transform:translateY(16px)}}
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+@media print{.confetti{display:none}}
