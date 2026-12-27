@@ -153,7 +153,7 @@ window.SITE = {
     ],
     sample: { students: 30, scores: { 8: 7, 7: 9, 6: 6, 5: 4, 4: 3, 3: 1 }, correct: [24, 21, 27, 28, 19, 26, 23, 25] },
     notes: [
-      'The body is drawn as a simple, neutral outline, with no gender or skin colour.',
+      'The body and organs are cartoon picture stickers. The organs are simplified, so treat sizes and positions as approximate.',
       'Nia\'s voice only plays when someone presses Play, and the same words are always on screen. Each organ card also reads out the organ\'s name, so students hear how to say it.',
       'Heart and breathing rates are rough values for children aged 9 to 12, and vary a lot from person to person.',
       'If a student measures their own pulse, the number stays on their screen and is never saved or sent. Students who should not exercise can use the activity buttons instead.',
