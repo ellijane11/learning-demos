@@ -148,7 +148,7 @@
       <g transform="translate(330 124) scale(.7)">${kavya('brush')}</g>
       <text x="40" y="60" font-size="15" font-weight="700" fill="${INK}" ${F}>Deeper layers are usually older</text></svg>`,
     hero: () => `<svg viewBox="0 0 560 420" role="img" aria-label="Dr Kavya the archaeologist waves in front of a brick street in an Indus city. ${S.artist}.">
-      ${SC.street().replace(/^<svg[^>]*>/, '<svg x="0" y="0" width="560" height="350" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice">')}
+      ${SC.street().replace(/^<svg[^>]*>/, '<svg x="0" y="0" width="560" height="350" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice">').replace(/<text[^>]*>covered drains along the street<\/text>/, '')}
       <rect y="340" width="560" height="80" fill="#e8cfa4"/><g transform="translate(470 300) scale(1.1)">${kavya('wave')}</g>
       <g transform="translate(70 386) scale(.55)">${FIND.seal()}</g><g transform="translate(130 388) scale(.5)">${FIND.pot()}</g><g transform="translate(196 392) scale(.5)">${FIND.cart()}</g></svg>`,
     icon: () => `<rect x="-30" y="-30" width="60" height="60" rx="6" fill="#e8dcc0" stroke="#8a6a3a" stroke-width="4"/><g transform="translate(0 8) scale(.45)">${ANIMAL.unicorn('#8a6a3a')}</g><g transform="translate(-12 -18) scale(.45)">${SIGN[0]('#8a6a3a')}</g><g transform="translate(4 -18) scale(.45)">${SIGN[3]('#8a6a3a')}</g>`,
