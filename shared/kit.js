@@ -39,6 +39,52 @@
     } catch (e) { /* no sound on this device */ }
   }
 
+  /* ---------- celebrations: confetti bursts and rain, skipped when the device asks for reduced motion ---------- */
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cv = null, cx = null, bits = [], raf = 0;
+  function confetti(from, n = 28, rain = false) {
+    if (calm()) return;
+    if (!cv) {
+      cv = document.createElement('canvas'); cv.className = 'confetti'; cv.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(cv); cx = cv.getContext('2d');
+    }
+    const dpr = window.devicePixelRatio || 1;
+    if (cv.width !== innerWidth * dpr || cv.height !== innerHeight * dpr) { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; }
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cs = getComputedStyle(document.documentElement);
+    const cols = ['--acc', '--sel', '--ok'].map(v => cs.getPropertyValue(v).trim()).filter(Boolean).concat('#ffd84d', '#ffffff');
+    const r = from && from.getBoundingClientRect();
+    for (let i = 0; i < n; i++) {
+      const a = rain ? Math.PI / 2 : -Math.PI / 2 + (Math.random() - .5) * 2, sp = rain ? 1 + Math.random() * 3 : 5 + Math.random() * 7;
+      bits.push({
+        x: rain || !r ? Math.random() * innerWidth : r.left + r.width / 2 + (Math.random() - .5) * r.width * .5,
+        y: rain || !r ? -10 - Math.random() * innerHeight * .6 : r.top + r.height / 2,
+        vx: Math.cos(a) * sp + (rain ? (Math.random() - .5) * 2 : 0), vy: Math.sin(a) * sp,
+        w: 6 + Math.random() * 6, h: 5 + Math.random() * 5, rot: Math.random() * 6, vr: (Math.random() - .5) * .35,
+        c: cols[i % cols.length], life: rain ? 320 : 100
+      });
+    }
+    if (!raf) raf = requestAnimationFrame(fly);
+  }
+  function fly() {
+    cx.clearRect(0, 0, innerWidth, innerHeight);
+    bits = bits.filter(p => p.life-- > 0 && p.y < innerHeight + 30);
+    for (const p of bits) {
+      p.vy = Math.min(p.vy + .22, 5.5); p.vx *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.globalAlpha = Math.min(1, p.life / 25);
+      cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, Math.max(1, p.h * Math.abs(Math.cos(p.rot * 1.7)))); cx.restore();
+    }
+    raf = bits.length ? requestAnimationFrame(fly) : 0;
+    if (!raf) cx.clearRect(0, 0, innerWidth, innerHeight);
+  }
+  // count a number up from 0, so a score lands with a little drama
+  function countUp(el, to) {
+    if (!el || calm() || to < 1) return;
+    let n = 0;
+    el.textContent = '0';
+    const t = setInterval(() => { el.textContent = ++n; sfx('pop'); if (n >= to) clearInterval(t); }, Math.min(140, 900 / to));
+  }
+
   /* ---------- voice: only ever starts when someone presses Play ---------- */
   const VOICE = S.voice !== false;
   const VO = { ok: VOICE && 'speechSynthesis' in window, bar: null };
@@ -121,6 +167,7 @@
   let booted = false;
   function nav(cur) {
     const i = steps.findIndex(s => s[0] === cur);
+    $('.top').style.setProperty('--prog', Math.max(0, i) / (steps.length - 1));
     $('#steps').innerHTML = steps.map(([id, label], j) =>
       `<a href="#${id}" class="${id === cur ? 'on' : j < i ? 'done' : ''}"${id === cur ? ' aria-current="step"' : ''}>${label}</a>`).join('');
     const on = $('#steps .on');
@@ -209,7 +256,7 @@
     const s = st.checks[k] || (st.checks[k] = { tries: 0, done: false, wrong: [], got: false });
     if (s.done || s.wrong.includes(i)) return;
     s.tries++;
-    if (i === c.answer) { s.done = true; s.got = true; sfx('ok'); }
+    if (i === c.answer) { s.done = true; s.got = true; sfx('ok'); confetti(o); }
     else { s.wrong.push(i); if (s.tries >= 2) s.done = true; sfx('bad'); }
     paintCheck(box, c, s);
     if (s.done) { const n = $('#next'); if (n) n.disabled = false; reveal(k); }
@@ -265,8 +312,11 @@
       body.innerHTML = `<div class="opts">${q.options.map((o, i) =>
         `<button class="opt${a ? (i === q.answer ? ' right' : i === a.pick ? ' wrong' : '') : ''}" data-q="${i}"${a ? ' disabled' : ''}>${o}</button>`).join('')}</div>`;
     }
+    // a streak counts correct answers in a row, ending at this question
+    let run = 0;
+    for (let j = st.qi; j >= 0 && st.qa[j] && st.qa[j].ok; j--) run++;
     fb.className = 'fb ' + (a ? (a.ok ? 'good' : 'shown') : '');
-    fb.innerHTML = a ? (a.ok ? `<b>Correct!</b> ${q.explain}` : `<b>Not this time.</b> ${q.explain}`) : '';
+    fb.innerHTML = a ? (a.ok ? `<b>Correct!</b> ${run >= 2 ? `<span class="streak">${run} in a row</span> ` : ''}${q.explain}` : `<b>Not this time.</b> ${q.explain}`) : '';
     $('#next').disabled = !a;
   }
   function finishQuiz() {
@@ -310,6 +360,9 @@
           ${st.pred !== null ? `<p class="cap">You predicted “${p.options[st.pred]}”.</p>` : ''}</div>
       </div>
     </div></section>`;
+    $('.score', app).setAttribute('aria-label', score + ' out of ' + N);
+    countUp($('.score', app), score);
+    if (score >= 7) { sfx('win'); confetti(null, 170, true); }
   }
 
   // standard badge: a medal in the site's colours, with the site's icon in the middle (ART.icon, drawn in a 100-unit box)
@@ -401,12 +454,16 @@
     }
     if (t.closest('.check') && t.classList.contains('opt')) { answerCheck(t); return; }
     const q = S.quiz[st.qi];
-    if (t.dataset.q) { const i = +t.dataset.q; st.qa[st.qi] = { pick: i, ok: i === q.answer }; sfx(i === q.answer ? 'ok' : 'bad'); paintQ(); return; }
+    if (t.dataset.q) {
+      const i = +t.dataset.q; st.qa[st.qi] = { pick: i, ok: i === q.answer }; sfx(i === q.answer ? 'ok' : 'bad'); paintQ();
+      if (i === q.answer) confetti($(`[data-q="${i}"]`, app));
+      return;
+    }
     if (t.dataset.ord) { st.qord.push(t.dataset.ord); sfx('click'); paintQ(); return; }
     const act = t.dataset.act;
     if (act === 'qundo') { st.qord.pop(); paintQ(); }
     if (act === 'qclear') { st.qord = []; paintQ(); }
-    if (act === 'qcheck') { const ok = st.qord.join() === q.items.join(); st.qa[st.qi] = { seq: st.qord.slice(), ok }; sfx(ok ? 'ok' : 'bad'); paintQ(); }
+    if (act === 'qcheck') { const ok = st.qord.join() === q.items.join(); st.qa[st.qi] = { seq: st.qord.slice(), ok }; sfx(ok ? 'ok' : 'bad'); paintQ(); if (ok) confetti($('.slots', app)); }
     if (act === 'qnext') { if (st.qi < N - 1) { st.qi++; st.qord = []; st.qshuf = null; quiz(); window.scrollTo(0, 0); } else finishQuiz(); }
     if (act === 'qrestart') { resetQuiz(); quiz(); }
     if (act === 'toquiz') { resetQuiz(); go('quiz'); }
@@ -432,7 +489,7 @@
   if (A.bg) document.body.style.backgroundImage = A.bg();
   if (A.logo) $('#brand-logo').innerHTML = A.logo();
   if (S.safety) $('.top').insertAdjacentHTML('afterend', `<p class="safety" role="note">${S.safety}</p>`);
-  window.KIT = { sfx, go, state: () => st };
+  window.KIT = { sfx, go, state: () => st, confetti };
   function boot(d) {
     if (d && typeof d === 'object' && d.checks) Object.assign(st, d);
     setMute(); setProj(); route();
